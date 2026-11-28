@@ -5,18 +5,27 @@ import yarnBin from '~/images/yarn-bin.jpg'
 import DecorShapes from '~/components/DecorShapes'
 import './styles.css'
 
-// Faded shapes behind the logo, where the jar used to be
+// Faded background shapes (components/DecorShapes), same style as every
+// section. Positions are relative to the whole hero: the logo column is the
+// left half, the photo collage the right half.
 const SHAPES = [
-  { type: 'circle', color: 'blue', size: 220, top: '16%', left: '-8%' },
-  { type: 'half', color: 'yellow', size: 130, bottom: '-1.5rem', left: '38%', rotate: -8, hideOnPhone: true },
+  // behind the logo
+  { type: 'circle', color: 'blue', size: 220, top: '16%', left: '-4%' },
+  { type: 'half', color: 'yellow', size: 130, bottom: '1rem', left: '17%', rotate: -8, hideOnPhone: true },
+  // behind the photo collage
+  { type: 'square', color: 'green', size: 110, top: '18%', left: '55%', rotate: 12, hideOnPhone: true },
+  { type: 'circle', color: 'yellow', size: 120, top: '38%', right: '1%', hideOnPhone: true },
+  { type: 'square', color: 'teal', size: 100, top: '22%', left: '47%', rotate: -18, hideOnPhone: true },
+  { type: 'squiggle', color: 'pink', size: 140, top: '61%', right: '6%', rotate: -18, hideOnPhone: true },
+  { type: 'triangle', color: 'yellow', size: 130, top: '70%', left: '54%', rotate: -6, hideOnPhone: true },
 ]
 
 // Top of the homepage. The <h1> is the logo image; its alt text is the page heading.
 export default function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <DecorShapes shapes={SHAPES} />
       <div className="hero-copy">
-        <DecorShapes shapes={SHAPES} />
         <p className="hero-sticker">Free art supplies</p>
         <div className="hero-logo-wrap">
           <h1 id="hero-title" className="hero-title">
@@ -51,11 +60,6 @@ export default function HeroSection() {
           <img src={yarnBin} alt="" />
           <span className="hero-tape" />
         </div>
-        <div className="hero-block hero-block-yellow" />
-        <div className="hero-block hero-block-blue" />
-        <div className="hero-block hero-block-green" />
-        <div className="hero-block hero-block-pink" />
-        <div className="hero-block hero-block-triangle" />
       </div>
     </section>
   )
