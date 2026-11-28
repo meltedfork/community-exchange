@@ -1,20 +1,34 @@
 export const EVENT_TIME_ZONE = 'America/Chicago'
 
-// "2pm" or "1:30pm", in Oak Park time no matter where the visitor is
+// A Date for a valid timestamp, or null for a missing or bad one.
+// Formatting an invalid date throws, which would crash the whole page.
+export function parseDate(iso) {
+  if (!iso) return null
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+// "2pm" or "1:30pm", in Oak Park time no matter where the visitor is.
+// Empty string for a missing or bad timestamp.
 export function formatTime(iso) {
+  const date = parseDate(iso)
+  if (!date) return ''
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: EVENT_TIME_ZONE,
     hour: 'numeric',
     minute: '2-digit',
-  }).formatToParts(new Date(iso))
+  }).formatToParts(date)
   const get = (type) => parts.find((p) => p.type === type)?.value ?? ''
   const minute = get('minute')
   return `${get('hour')}${minute === '00' ? '' : `:${minute}`}${get('dayPeriod').toLowerCase()}`
 }
 
-// "2pm to 4pm"
+// "2pm to 4pm"; just "2pm" without a valid end; empty without a valid start
 export function formatTimeRange(startsAt, endsAt) {
-  return `${formatTime(startsAt)} to ${formatTime(endsAt)}`
+  const start = formatTime(startsAt)
+  const end = formatTime(endsAt)
+  if (!start) return ''
+  return end ? `${start} to ${end}` : start
 }
 
 // iCalendar (.ics) file for "Add to calendar"

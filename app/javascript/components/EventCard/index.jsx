@@ -23,6 +23,7 @@ function PinIcon() {
 
 export default function EventCard({ event, tilt = -2, featured = false }) {
   const titleId = `event-${event.id}-title`
+  const timeRange = formatTimeRange(event.starts_at, event.ends_at)
 
   return (
     <article className={`event-card${featured ? ' event-card-featured' : ''}`} aria-labelledby={titleId}>
@@ -39,13 +40,15 @@ export default function EventCard({ event, tilt = -2, featured = false }) {
         {event.description && <p className="event-desc">{event.description}</p>}
 
         <ul className="event-meta">
-          <li>
-            <ClockIcon />
-            <span>
-              <VisuallyHidden>Time: </VisuallyHidden>
-              {formatTimeRange(event.starts_at, event.ends_at)}
-            </span>
-          </li>
+          {timeRange && (
+            <li>
+              <ClockIcon />
+              <span>
+                <VisuallyHidden>Time: </VisuallyHidden>
+                {timeRange}
+              </span>
+            </li>
+          )}
           <li>
             <PinIcon />
             <span>

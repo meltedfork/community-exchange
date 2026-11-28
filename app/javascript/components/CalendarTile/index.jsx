@@ -1,11 +1,14 @@
+import { EVENT_TIME_ZONE, parseDate } from '~/lib/eventTime'
 import './styles.css'
 
-const TZ = 'America/Chicago'
 const fmt = (date, options) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: TZ, ...options }).format(date)
+  new Intl.DateTimeFormat('en-US', { timeZone: EVENT_TIME_ZONE, ...options }).format(date)
 
+// Renders nothing for a missing or bad date, so one bad event can't crash the page
 export default function CalendarTile({ startsAt, tilt = -2 }) {
-  const date = new Date(startsAt)
+  const date = parseDate(startsAt)
+  if (!date) return null
+
   const month = fmt(date, { month: 'long' })
   const day = fmt(date, { day: 'numeric' })
   const weekday = fmt(date, { weekday: 'long' })

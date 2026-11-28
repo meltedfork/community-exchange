@@ -106,6 +106,24 @@ Run Rails tests:
 docker compose run --rm web bundle exec rails test
 ```
 
+## Frontend Tests
+
+Component and helper tests use [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/). Each test sits next to what it tests, e.g. `components/EventCard/index.test.jsx`.
+
+Run them inside the container:
+
+```sh
+npm run docker:exec -- npm test
+```
+
+Re-run on every save while you work:
+
+```sh
+npm run docker:exec -- npm run test:watch
+```
+
+Config is in `vitest.config.mts`; shared setup in `app/javascript/test/setup.js`.
+
 ## Security Audits
 
 Run both Ruby and npm audits:
