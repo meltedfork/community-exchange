@@ -1,4 +1,4 @@
-import { Card, VisuallyHidden } from '../nb'
+import { Card, VisuallyHidden } from '~/components/nb'
 import './styles.css'
 
 const ICONS = {

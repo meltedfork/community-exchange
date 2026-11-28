@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react'
 import { Navbar, PageAnnouncer, SkipLink } from '~/components/nb'
-import SiteFooter from '~/components/SiteFooter'
+import SiteFooter from '~/layouts/SiteFooter'
 import navLogo from '~/images/art_supplies_logonav.png'
 import './styles.css'
 

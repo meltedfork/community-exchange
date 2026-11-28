@@ -1,4 +1,4 @@
-import EventCard from '../EventCard'
+import EventCard from '~/components/EventCard'
 import './styles.css'
 
 export default function EventsSection({ events = [] }) {

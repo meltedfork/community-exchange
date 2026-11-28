@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react'
-import SiteLayout from '~/components/SiteLayout'
+import SiteLayout from '~/layouts/SiteLayout'
 import './styles.css'
 
 export default function About() {

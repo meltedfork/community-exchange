@@ -1,4 +1,4 @@
-import CalendarTile from '../CalendarTile'
+import CalendarTile from '~/components/CalendarTile'
 import { formatTimeRange } from '~/lib/eventTime'
 import './styles.css'
 

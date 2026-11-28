@@ -76,8 +76,10 @@ The new site uses Inertia + React (`app/javascript`). The old ERB pages still ru
 ```text
 app/javascript/
   entrypoints/   site.jsx (new site), application.jsx (old ERB pages)
-  pages/         one folder per Inertia page: Home/index.jsx + styles.css
-  components/    one folder per component: EventCard/index.jsx + styles.css
+  pages/         one folder per URL: Home/, About/ (index.jsx + styles.css)
+  layouts/       the frame around pages: SiteLayout/ (navbar, main, footer), SiteFooter/
+  sections/      full-width page bands with their own heading and data: EventsSection/, FaqSection/, ...
+  components/    small reusable pieces: CalendarTile/, EventCard/, nb/ (NeoBrutalismCSS wrappers)
   lib/           shared helpers (event times, calendar files)
   styles/        theme.css (colors, fonts, buttons)
   images/        images imported by components
