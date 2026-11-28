@@ -5,9 +5,9 @@ module EventConcern
 
   EVENTS = [
     {
-      id: "2026-12-05-crafty",
+      id: "2026-12-05-supplies",
       title: "Free Art Supplies",
-      description: "Get ready for a crafty winter. Pick up free yarn and art supplies for your holiday makes.",
+      description: "Get ready for a crafty winter. Pick up free supplies for your holiday projects and everyday crafting. *** NEW EVENT TIME ***",
       starts_at: "2026-12-05 14:00",
       ends_at: "2026-12-05 16:00",
       free: true,
