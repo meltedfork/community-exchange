@@ -1,0 +1,86 @@
+.site-footer {
+  background: var(--ink);
+  border-top: var(--border);
+  color: #ffffff;
+  padding: 3.5rem 1.5rem 3rem;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.site-footer-social {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+/* Colored sticker squares with a hard white shadow, tilted like the rest of the site */
+.site-footer-icon {
+  --tone: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--tone);
+  border: 3px solid #ffffff;
+  box-shadow: 4px 4px 0 #ffffff;
+  color: var(--ink);
+  transform: rotate(-3deg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.site-footer-social li:nth-child(even) .site-footer-icon {
+  transform: rotate(3deg);
+}
+
+.site-footer-icon:hover,
+.site-footer-icon:focus-visible {
+  box-shadow: 2px 2px 0 #ffffff;
+  color: var(--ink);
+  transform: translate(2px, 2px) rotate(0deg);
+}
+
+.site-footer-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.site-footer-icon-yellow { --tone: var(--secondary); }
+.site-footer-icon-blue { --tone: #8cc8ea; }
+.site-footer-icon-pink { --tone: var(--accent-pink); }
+
+.site-footer-copy {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.site-footer-small {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.site-footer a:not(.site-footer-icon) {
+  color: var(--secondary);
+}
+
+.site-footer a:not(.site-footer-icon):hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-icon {
+    transition: none;
+  }
+}

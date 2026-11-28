@@ -4,6 +4,7 @@ import PastEventsSection from '~/components/PastEventsSection'
 import ParticipateSection from '~/components/ParticipateSection'
 import DonateSection from '~/components/DonateSection'
 import FaqSection from '~/components/FaqSection'
+import SiteFooter from '~/components/SiteFooter'
 import heroPhoto from '~/images/art_supplies_bkgrd.png'
 import swapTable from '~/images/swap-table.jpg'
 import yarnBin from '~/images/yarn-bin.jpg'
@@ -103,6 +104,7 @@ export default function Home({
         <FaqSection items={faq_items} email={donation_email} />
 
       </main>
+      <SiteFooter />
     </>
   )
 }

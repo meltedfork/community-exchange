@@ -1,7 +1,7 @@
 module DonateConcern
   extend ActiveSupport::Concern
 
-  DONATION_EMAIL = "info@communityexchange.art"
+  DONATION_EMAIL = SiteInfoConcern::CONTACT_EMAIL
 
   # color is a name the React side turns into a tile color
   DONATION_CATEGORIES = [
