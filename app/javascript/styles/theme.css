@@ -59,3 +59,8 @@ a:hover {
   color: var(--primary-dark);
   font-weight: 700;
 }
+
+/* Respect the "reduce motion" setting everywhere */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
