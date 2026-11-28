@@ -1,3 +1,9 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.past-events-section {
+  position: relative;
+  isolation: isolate;
+}
+
 .past-events-section {
   border-top: var(--border);
   padding: 4rem 1.5rem 5rem;

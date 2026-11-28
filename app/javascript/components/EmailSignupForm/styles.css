@@ -1,0 +1,4 @@
+/* Room for the embedded form while it loads, so the page doesn't jump */
+.email-signup-form {
+  min-height: 12rem;
+}

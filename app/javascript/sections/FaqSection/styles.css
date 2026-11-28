@@ -1,3 +1,9 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.faq-section {
+  position: relative;
+  isolation: isolate;
+}
+
 .faq-section {
   border-top: var(--border);
   padding: 5rem 1.5rem 6rem;

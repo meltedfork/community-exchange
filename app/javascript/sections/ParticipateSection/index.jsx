@@ -1,5 +1,6 @@
 import { Card, VisuallyHidden } from '~/components/nb'
 import './styles.css'
+import DecorShapes from '~/components/DecorShapes'
 
 // Line icons drawn the same way as the event and footer icons:
 // 24x24, currentColor stroke, rounded ends.
@@ -39,9 +40,18 @@ const ICONS = {
   ),
 }
 
+const SHAPES = [
+  { type: 'triangle', color: 'yellow', size: 90, top: '4%', left: '2%', rotate: -12 },
+  { type: 'circle', color: 'pink', size: 34, top: '12%', right: '7%' },
+  { type: 'half', color: 'orange', size: 150, bottom: '-30px', right: '10%', hideOnPhone: true },
+  { type: 'square', color: 'purple', size: 24, bottom: '18%', left: '6%', rotate: 20, hideOnPhone: true },
+  { type: 'plus', color: 'green', size: 60, top: '40%', right: '1%', rotate: 10, hideOnPhone: true },
+]
+
 export default function ParticipateSection({ items = [] }) {
   return (
     <section id="participate" className="participate-section" aria-labelledby="participate-title">
+      <DecorShapes shapes={SHAPES} />
       <div className="participate-inner">
         <h2 id="participate-title">How To Participate</h2>
         <ul className="participate-grid">

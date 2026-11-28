@@ -1,28 +1,12 @@
 .about {
+  position: relative; /* anchor for the decorative shapes */
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 0 auto;
   max-width: 900px;
   padding: 4rem 1.5rem 5.5rem;
-}
-
-/* Full-width wrapper so the jar can line up with the homepage's */
-.about-page {
-  position: relative;
-}
-
-/* Same oversized jar as the homepage */
-.about-page::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -24rem;
-  left: -29rem;
-  width: 63rem; /* jar size; height follows from aspect-ratio */
-  aspect-ratio: 1213 / 2300;
-  background: url('~/images/art_supplies_jar.png') center bottom / contain no-repeat;
-  pointer-events: none;
 }
 
 .about-sticker {

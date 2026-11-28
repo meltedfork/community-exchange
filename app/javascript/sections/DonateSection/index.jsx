@@ -1,8 +1,18 @@
 import './styles.css'
+import DecorShapes from '~/components/DecorShapes'
+
+const SHAPES = [
+  { type: 'circle', color: 'yellow', size: 140, top: '-30px', left: '-30px' },
+  { type: 'squiggle', color: 'pink', size: 120, top: '3%', right: '4%', rotate: -6, hideOnPhone: true },
+  { type: 'square', color: 'green', size: 34, bottom: '4%', right: '5%', rotate: 18, hideOnPhone: true },
+  { type: 'plus', color: 'orange', size: 24, top: '30%', left: '3%', rotate: 8, hideOnPhone: true },
+  { type: 'triangle', color: 'purple', size: 80, bottom: '-10px', left: '40%', rotate: 12, hideOnPhone: true },
+]
 
 export default function DonateSection({ categories = [], email }) {
   return (
     <section id="donations" className="donate-section" aria-labelledby="donate-title">
+      <DecorShapes shapes={SHAPES} />
       <div className="donate-inner">
         <h2 id="donate-title">How To Donate</h2>
 

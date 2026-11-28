@@ -1,3 +1,9 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.mission-section {
+  position: relative;
+  isolation: isolate;
+}
+
 .mission-section {
   margin: 0;
   padding: 2rem 1.5rem;

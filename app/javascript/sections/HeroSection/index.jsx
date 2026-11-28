@@ -22,7 +22,8 @@ export default function HeroSection() {
           </h1>
         </div>
         <p className="hero-tagline">
-          Supporting Creativity and Connecting our Community
+          Supporting <span className="hero-mark hero-mark-yellow">Creativity</span> and Connecting our{' '}
+          <span className="hero-mark hero-mark-pink">Community</span>
         </p>
         <a href="#more-info" className="nb-button primary hero-cta">
           Find Out More

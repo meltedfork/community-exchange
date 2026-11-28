@@ -78,9 +78,11 @@
 
 .hero-tagline {
   margin: 0.5rem 0 0;
-  font-size: 1.35rem;
-  font-weight: 600;
-  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  max-width: 22ch;
   background: #ffffff;
   border: var(--border);
   box-shadow: 4px 4px 0 var(--ink);
@@ -89,6 +91,24 @@
   position: relative;
   z-index: 2;
 }
+
+/* Soft marker-pen highlight across the lower half of the key words:
+   lighter color with feathered edges, so it fades into the paper */
+.hero-mark {
+  background: linear-gradient(
+    transparent 38%,
+    color-mix(in srgb, var(--mark) 55%, transparent) 55%,
+    color-mix(in srgb, var(--mark) 55%, transparent) 85%,
+    transparent 100%
+  );
+  color: inherit;
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hero-mark-yellow { --mark: var(--secondary); }
+.hero-mark-pink { --mark: var(--accent-pink); }
 
 .hero-cta {
   font-size: 1.2rem;

@@ -1,0 +1,146 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.signup-section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Signup content on the left, two photo cards on the right */
+.signup-section {
+  scroll-margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 3rem 1.5rem 4.5rem;
+}
+
+.signup-content {
+  flex: 1 1 480px;
+  min-width: 0;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.signup-sticker {
+  margin: 0 0 1rem;
+  background: var(--secondary);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.9rem;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.signup-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.signup-intro {
+  margin: 0 0 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* The form sits on one white card, like the About story */
+.signup-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 2rem 2rem 1.5rem;
+  text-align: left;
+  transform: rotate(-0.5deg);
+}
+
+.signup-help {
+  margin: 2rem 0 0;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .signup-card {
+    padding: 1.5rem 1rem 1rem;
+  }
+}
+
+/* Photo cards: same look as the hero collage (white frame, border, shadow, tape) */
+.signup-photos {
+  position: relative;
+  flex: 0 1 340px;
+  height: 460px;
+}
+
+.signup-photo {
+  position: absolute;
+  background: #ffffff;
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+}
+
+.signup-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+
+.signup-photo-1 {
+  top: 0;
+  left: 0;
+  width: 78%;
+  height: 250px;
+  transform: rotate(4deg);
+  z-index: 1;
+}
+.signup-photo-1 img { object-position: 30% 60%; }
+
+.signup-photo-2 {
+  bottom: 0;
+  right: 0;
+  width: 72%;
+  height: 230px;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+.signup-photo-2 img { object-position: 80% 30%; }
+
+.signup-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  background: rgba(244, 185, 66, 0.8);
+  border: 2px solid var(--ink);
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+/* Narrow screens: photos below the form, smaller */
+@media (max-width: 860px) {
+  .signup-photos {
+    flex-basis: 100%;
+    max-width: 380px;
+    height: 320px;
+  }
+
+  .signup-photo-1 { height: 180px; }
+  .signup-photo-2 { height: 170px; }
+}

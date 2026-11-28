@@ -54,23 +54,64 @@
   text-decoration: none;
 }
 
-.site-navbar .nb-navbar-menu a:hover,
-.site-navbar .nb-navbar-menu a:focus {
-  color: var(--primary-dark);
+/* Text links get a transparent border and padding up front, so the sticker
+   on hover doesn't shift the menu */
+.site-navbar .nb-navbar-menu a:not(.site-nav-icon) {
+  --tile: var(--secondary);
+  display: inline-block;
+  border: 3px solid transparent;
+  padding: 0.1rem 0.65rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.site-navbar .site-nav-icon {
+/* Each link gets its own sticker color, like the donate category labels */
+.site-navbar .nb-navbar-menu li:nth-child(2) a { --tile: var(--accent-pink); }
+.site-navbar .nb-navbar-menu li:nth-child(3) a { --tile: var(--accent-green); }
+.site-navbar .nb-navbar-menu li:nth-child(4) a { --tile: #f59a52; }
+
+/* Hover or keyboard focus: the link becomes a colored sticker */
+.site-navbar .nb-navbar-menu a:not(.site-nav-icon):hover,
+.site-navbar .nb-navbar-menu a:not(.site-nav-icon):focus-visible {
+  background: var(--tile);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar .nb-navbar-menu a:not(.site-nav-icon) {
+    transition: none;
+  }
+}
+
+/* Home button: a yellow sticker square, same style as the footer icons */
+.site-navbar .nb-navbar-menu .site-nav-icon {
   align-items: center;
-  border: 2px solid currentColor;
-  border-radius: 0.75rem;
+  background: var(--secondary);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
   display: inline-flex;
-  font-size: 1.4rem;
+  height: 2.75rem;
   justify-content: center;
-  line-height: 1;
-  min-height: 2.2rem;
-  min-width: 2.2rem;
   padding: 0;
   text-decoration: none;
+  transform: rotate(-3deg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  width: 2.75rem;
+}
+
+.site-navbar .nb-navbar-menu .site-nav-icon:hover,
+.site-navbar .nb-navbar-menu .site-nav-icon:focus-visible {
+  box-shadow: 1px 1px 0 var(--ink);
+  color: var(--ink);
+  transform: translate(2px, 2px) rotate(0deg);
+}
+
+.site-navbar .site-nav-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 @media (min-width: 900px) {
@@ -109,8 +150,8 @@
     font-size: 1.2rem;
   }
 
-  .site-navbar .site-nav-icon {
-    min-height: 2rem;
-    min-width: 2rem;
+  .site-navbar .nb-navbar-menu .site-nav-icon {
+    height: 2.5rem;
+    width: 2.5rem;
   }
 }

@@ -6,6 +6,7 @@ import MissionSection from '~/sections/MissionSection'
 import ParticipateSection from '~/sections/ParticipateSection'
 import DonateSection from '~/sections/DonateSection'
 import FaqSection from '~/sections/FaqSection'
+import SignupSection from '~/sections/SignupSection'
 import SiteLayout from '~/layouts/SiteLayout'
 
 export default function Home({
@@ -25,6 +26,7 @@ export default function Home({
       <ParticipateSection items={participate_items} />
 
       <EventsSection events={events} />
+      <SignupSection />
       <PastEventsSection events={past_events} />
 
       <DonateSection categories={donation_categories} email={donation_email} />

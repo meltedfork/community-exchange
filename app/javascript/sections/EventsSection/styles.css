@@ -1,3 +1,9 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.events-section {
+  position: relative;
+  isolation: isolate;
+}
+
 .events-section {
   /* same cream as the page, so it covers the bottom of the jar behind it */
   background: var(--paper);

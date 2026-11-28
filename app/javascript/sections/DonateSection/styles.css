@@ -1,3 +1,9 @@
+/* Anchor for the decorative shapes (components/DecorShapes) */
+.donate-section {
+  position: relative;
+  isolation: isolate;
+}
+
 .donate-section {
   background: var(--primary-dark);
   border-top: var(--border);

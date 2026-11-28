@@ -11,6 +11,7 @@ import { createRoot } from 'react-dom/client'
 const pages = {
   Home: () => import('../pages/Home/index.jsx'),
   About: () => import('../pages/About/index.jsx'),
+  Signup: () => import('../pages/Signup/index.jsx'),
   Hello: () => import('../pages/Hello/index.jsx'),
 }
 
