@@ -26,6 +26,7 @@
     "@inertiajs/react": "^3.11.0",
     "@vitejs/plugin-react": "^5.0.4",
     "neobrutalismcss": "^1.0.0",
+    "radix-ui": "^1.8.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

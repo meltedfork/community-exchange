@@ -2,6 +2,8 @@ import { Head } from '@inertiajs/react'
 import EventsSection from '~/components/EventsSection'
 import PastEventsSection from '~/components/PastEventsSection'
 import ParticipateSection from '~/components/ParticipateSection'
+import DonateSection from '~/components/DonateSection'
+import FaqSection from '~/components/FaqSection'
 import heroPhoto from '~/images/art_supplies_bkgrd.png'
 import swapTable from '~/images/swap-table.jpg'
 import yarnBin from '~/images/yarn-bin.jpg'
@@ -10,7 +12,14 @@ import { Navbar } from '~/components/nb'
 import navLogo from '~/images/art_supplies_logonav.png'
 import heroLogo from '~/images/art_supplies_logo.png'
 
-export default function Home({ events = [], past_events = [], participate_items = [] }) {
+export default function Home({
+  events = [],
+  past_events = [],
+  participate_items = [],
+  donation_categories = [],
+  donation_email,
+  faq_items = [],
+}) {
   return (
     <>
       <Head title="The Community Exchange" />
@@ -90,6 +99,8 @@ export default function Home({ events = [], past_events = [], participate_items 
         </section>
 
         <ParticipateSection items={participate_items} />
+        <DonateSection categories={donation_categories} email={donation_email} />
+        <FaqSection items={faq_items} email={donation_email} />
 
       </main>
     </>
