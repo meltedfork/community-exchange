@@ -45,14 +45,48 @@ const SHAPES = [
   { type: 'circle', color: 'pink', size: 34, top: '12%', right: '7%', hideOnPhone: true },
 ]
 
-export default function ParticipateSection({ items = [] }) {
+// The cards are navigation (page sections and the PayPal pool), so they live
+// with the component rather than coming from the server.
+const ITEMS = [
+  {
+    id: 'attend',
+    icon: ICONS.location,
+    title: 'Attend an Exchange',
+    text: 'Find new-to-you supplies!',
+    href: '#next-event',
+  },
+  {
+    id: 'donate-supplies',
+    icon: ICONS.heart,
+    title: 'Donate Supplies',
+    text: "Donate items you don't use",
+    href: '#donations',
+  },
+  {
+    id: 'donate-funds',
+    icon: ICONS.dollar,
+    title: 'Donate Funds',
+    text: 'Financially support The Community Exchange',
+    href: 'https://www.paypal.com/pool/9g3mvR5vom',
+    external: true,
+  },
+  {
+    id: 'faqs',
+    icon: ICONS.question,
+    title: 'FAQs',
+    text: 'I have a question...',
+    href: '#faqs',
+  },
+]
+
+export default function ParticipateSection() {
   return (
     <section id="participate" className="participate-section" aria-labelledby="participate-title">
       <DecorShapes shapes={SHAPES} />
       <div className="participate-inner">
         <h2 id="participate-title">How To Participate</h2>
         <ul className="participate-grid">
-          {items.map((item) => (
+          {ITEMS.map((item) => (
             <li className="participate-item" key={item.id}>
               <Card className="participate-card">
                 <a
@@ -61,7 +95,7 @@ export default function ParticipateSection({ items = [] }) {
                   {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 >
                   <span className="participate-icon" aria-hidden="true">
-                    {ICONS[item.icon] ?? '•'}
+                    {item.icon}
                   </span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>

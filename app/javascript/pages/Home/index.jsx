@@ -12,7 +12,6 @@ import SiteLayout from '~/layouts/SiteLayout'
 export default function Home({
   events = [],
   past_events = [],
-  participate_items = [],
   donation_categories = [],
   donation_email,
   faq_items = [],
@@ -23,7 +22,7 @@ export default function Home({
       <HeroSection />
 
       <MissionSection />
-      <ParticipateSection items={participate_items} />
+      <ParticipateSection />
 
       <EventsSection events={events} />
       <SignupSection />

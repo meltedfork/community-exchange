@@ -1,17 +1,13 @@
 class HomeController < SiteController
   include EventConcern
-  include ParticipateConcern
-  include DonateConcern
-  include FaqConcern
 
   def show
     render inertia: "Home", props: {
       events: upcoming_events,
       past_events: past_events,
-      participate_items: participate_items,
-      donation_categories: donation_categories,
-      donation_email: donation_email,
-      faq_items: faq_items
+      donation_categories: DonationCategory.all,
+      donation_email: Rails.configuration.x.site.email,
+      faq_items: FaqItem.all
     }
   end
 end

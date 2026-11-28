@@ -86,7 +86,9 @@ app/javascript/
 ```
 
 - A controller's `render inertia: "Home"` loads `pages/Home/index.jsx`. Each page is listed in `entrypoints/site.jsx`, so add a line there when you add a page folder.
-- Page data comes from controller concerns, for example `EventConcern` for events and `ParticipateConcern` for the How To Participate cards.
+- Page content lives in YAML under `config/content/` (`donation_categories.yml`, `faq_items.yml`). Edit a file and reload: no restart needed.
+- Events live in `app/controllers/concerns/event_concern.rb` for now, until they move to the database.
+- Small models in `app/models/` read those files: `DonationCategory.all`, `FaqItem.all`. Controllers pass them to pages as props.
 - Site-wide contact details (email, social links, unsubscribe link) live in `config/site.yml`. Rails reads them as `Rails.configuration.x.site`, and every page gets them as `props.site`. Restart the server after editing.
 - The new homepage is at `http://localhost:3000/home` while it's in progress.
 

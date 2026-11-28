@@ -1,6 +1,9 @@
 module EventConcern
   extend ActiveSupport::Concern
 
+  # Temporary home for events until they move to the database.
+  # Times are Chicago time, 24-hour.
+
   TIME_ZONE = "America/Chicago"
 
   EVENTS = [
