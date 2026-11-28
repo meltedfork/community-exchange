@@ -108,12 +108,13 @@
   gap: 1rem;
 }
 
+/* Add to calendar: white with a blue (primary) outline */
 .event-button-secondary {
   background: #ffffff;
-  border: 3px solid var(--alt);
+  border: 3px solid var(--badge-bg);
   border-radius: 10px;
-  box-shadow: inset 0 0 0 2px var(--alt-line), 4px 4px 0 var(--ink);
-  color: var(--alt);
+  box-shadow: inset 0 0 0 2px var(--badge-line), 4px 4px 0 var(--ink);
+  color: var(--primary-dark);
   cursor: pointer;
   font: inherit;
   font-size: 1.1rem;
@@ -122,8 +123,8 @@
 }
 
 .event-button-secondary:hover {
-  background: var(--alt-tint);
-  color: var(--alt);
+  background: #eef7fa;
+  color: var(--primary-dark);
 }
 
 /* Bigger calendar page inside event cards */
