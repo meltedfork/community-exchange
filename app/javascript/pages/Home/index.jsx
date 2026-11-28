@@ -21,12 +21,12 @@ export default function Home({
       <Head title="The Community Exchange" />
       <HeroSection />
 
+      <MissionSection />
+      <ParticipateSection items={participate_items} />
+
       <EventsSection events={events} />
       <PastEventsSection events={past_events} />
 
-      <MissionSection />
-
-      <ParticipateSection items={participate_items} />
       <DonateSection categories={donation_categories} email={donation_email} />
       <FaqSection items={faq_items} email={donation_email} />
     </>
