@@ -11,10 +11,8 @@ function PlusIcon() {
 }
 
 const SHAPES = [
-  { type: 'plus', color: 'orange', size: 70, top: '6%', left: '4%', rotate: 12 },
-  { type: 'circle', color: 'blue', size: 36, top: '14%', right: '8%', hideOnPhone: true },
   { type: 'triangle', color: 'pink', size: 120, bottom: '4%', right: '3%', rotate: -15, hideOnPhone: true },
-  { type: 'circle', color: 'yellow', size: 18, bottom: '20%', left: '7%', hideOnPhone: true },
+  { type: 'plus', color: 'orange', size: 36, top: '8%', left: '5%', rotate: 12 },
 ]
 
 export default function FaqSection({ items = [], email }) {

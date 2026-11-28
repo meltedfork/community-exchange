@@ -42,10 +42,7 @@ const ICONS = {
 
 const SHAPES = [
   { type: 'triangle', color: 'yellow', size: 90, top: '4%', left: '2%', rotate: -12 },
-  { type: 'circle', color: 'pink', size: 34, top: '12%', right: '7%' },
-  { type: 'half', color: 'orange', size: 150, bottom: '-30px', right: '10%', hideOnPhone: true },
-  { type: 'square', color: 'purple', size: 24, bottom: '18%', left: '6%', rotate: 20, hideOnPhone: true },
-  { type: 'plus', color: 'green', size: 60, top: '40%', right: '1%', rotate: 10, hideOnPhone: true },
+  { type: 'circle', color: 'pink', size: 34, top: '12%', right: '7%', hideOnPhone: true },
 ]
 
 export default function ParticipateSection({ items = [] }) {

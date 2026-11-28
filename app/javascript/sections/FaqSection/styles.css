@@ -27,18 +27,13 @@
   gap: 1.5rem;
 }
 
-/* Each question is a white card, alternating a slight tilt */
+/* Each question is a white card. Level, since each one is a button */
 .faq-item {
   background: #ffffff;
   border: var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow);
   overflow: hidden;
-  transform: rotate(-0.5deg);
-}
-
-.faq-item:nth-child(even) {
-  transform: rotate(0.5deg);
 }
 
 .faq-question {
@@ -67,8 +62,8 @@
   background: var(--paper);
 }
 
-/* Plus icon on a primary badge, same style as the navbar home button
-   (tilted, thin light line inside); turns into an x when open */
+/* Plus icon on a primary badge (thin light line inside), level like the
+   other buttons; turns 45 degrees into an x when open */
 .faq-trigger svg {
   flex-shrink: 0;
   width: 2.5rem;
@@ -79,12 +74,11 @@
   box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
   box-sizing: border-box;
   color: #ffffff;
-  transform: rotate(-3deg);
   transition: transform 0.2s ease;
 }
 
 .faq-trigger[data-state='open'] svg {
-  transform: rotate(42deg);
+  transform: rotate(45deg);
 }
 
 .faq-answer {

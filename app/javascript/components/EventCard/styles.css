@@ -16,20 +16,17 @@
 }
 
 .event-next-up {
-  background: var(--badge-bg);
-  border: 0;
-  border-radius: 10px;
-  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
-  color: #ffffff;
-  font-family: var(--font-heading);
   position: absolute;
   top: -1.1rem;
   left: 1.5rem;
   margin: 0;
+  background: var(--primary);
+  border: var(--border);
+  color: #ffffff;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.06em;
-  padding: 0.45rem 0.9rem;
+  padding: 0.15rem 0.7rem;
   text-transform: uppercase;
   transform: rotate(-3deg);
 }
@@ -55,17 +52,14 @@
 }
 
 .event-free {
-  background: var(--badge-bg);
-  border: 0;
-  border-radius: 10px;
-  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
-  color: #ffffff;
-  font-family: var(--font-heading);
   flex-shrink: 0;
-  font-weight: 800;
+  background: var(--secondary);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
   font-size: 1.15rem;
   letter-spacing: 0.06em;
-  padding: 0.45rem 0.9rem;
+  padding: 0.3rem 0.85rem;
   text-transform: uppercase;
   transform: rotate(4deg);
 }
@@ -116,19 +110,20 @@
 
 .event-button-secondary {
   background: #ffffff;
-  border: var(--border);
-  box-shadow: var(--shadow);
-  color: var(--ink);
+  border: 3px solid var(--alt);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--alt-line), 4px 4px 0 var(--ink);
+  color: var(--alt);
   cursor: pointer;
   font: inherit;
   font-size: 1.1rem;
   font-weight: 800;
-  padding: 0.6rem 1.15rem;
+  padding: 0.75rem 1.5rem;
 }
 
 .event-button-secondary:hover {
-  background: var(--paper);
-  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--alt-tint);
+  color: var(--alt);
 }
 
 /* Bigger calendar page inside event cards */
@@ -154,7 +149,7 @@
 
 .event-actions .nb-button.primary {
   font-size: 1.1rem;
-  padding: 0.6rem 1.15rem;
+  padding: 0.75rem 1.5rem;
 }
 
 /* Phones: calendar on top, buttons full width */

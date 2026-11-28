@@ -5,9 +5,6 @@ import DecorShapes from '~/components/DecorShapes'
 
 const SHAPES = [
   { type: 'half', color: 'purple', size: 120, top: '2rem', right: '2%', rotate: 180, hideOnPhone: true },
-  { type: 'triangle', color: 'green', size: 32, bottom: '6%', left: '3%', rotate: 20 },
-  { type: 'circle', color: 'orange', size: 20, top: '5rem', left: '8%', hideOnPhone: true },
-  { type: 'squiggle', color: 'yellow', size: 90, bottom: '4%', right: '6%', rotate: -12, hideOnPhone: true },
 ]
 
 export default function PastEventsSection({ events = [] }) {

@@ -20,18 +20,17 @@
 }
 
 .hero-sticker {
-  background: var(--badge-bg);
-  border: 0;
-  border-radius: 10px;
-  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
-  color: #ffffff;
-  font-family: var(--font-heading);
   /* negative bottom margin pulls the logo up under the sticker */
   margin: 0 0 -6.5rem 4.5rem;
+  background: var(--secondary-dark);
+  color: #ffffff;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .05em;
-  padding: 0.45rem 0.9rem;
+  padding: .4rem .9rem;
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   transform: rotate(-3deg);
   /* sits on top of the jar and the top edge of the logo */
   position: relative;

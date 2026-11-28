@@ -4,10 +4,8 @@ import DecorShapes from '~/components/DecorShapes'
 
 const SHAPES = [
   { type: 'circle', color: 'pink', size: 120, top: '-4%', right: '-2%' },
-  { type: 'plus', color: 'green', size: 30, bottom: '14%', right: '8%', rotate: 15 },
+  { type: 'plus', color: 'green', size: 30, bottom: '14%', right: '8%', rotate: 15, hideOnPhone: true },
   { type: 'squiggle', color: 'blue', size: 110, bottom: '2%', left: '1%', rotate: -10, hideOnPhone: true },
-  { type: 'circle', color: 'yellow', size: 22, top: '18%', left: '6%', hideOnPhone: true },
-  { type: 'triangle', color: 'orange', size: 54, top: '52%', right: '1%', rotate: 20, hideOnPhone: true },
 ]
 
 // "Free Art + Craft Supplies for Everyone!": what the exchange is, shown after the hero.

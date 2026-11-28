@@ -28,16 +28,14 @@
 }
 
 .signup-sticker {
-  background: var(--badge-bg);
-  border: 0;
-  border-radius: 10px;
-  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
-  color: #ffffff;
-  font-family: var(--font-heading);
   margin: 0 0 1rem;
+  background: var(--secondary);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
   font-weight: 800;
   letter-spacing: 0.05em;
-  padding: 0.45rem 0.9rem;
+  padding: 0.35rem 0.9rem;
   text-transform: uppercase;
   transform: rotate(-3deg);
 }

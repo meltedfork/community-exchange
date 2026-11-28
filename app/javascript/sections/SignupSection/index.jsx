@@ -8,10 +8,7 @@ import DecorShapes from '~/components/DecorShapes'
 const EMAIL_OCTOPUS_FORM_ID = 'a446ca38-e697-11f1-b8a7-3dff3b71ec8d'
 
 const SHAPES = [
-  { type: 'plus', color: 'pink', size: 36, top: '5%', left: '0%', rotate: -10 },
   { type: 'circle', color: 'yellow', size: 110, bottom: '2%', left: '4%', hideOnPhone: true },
-  { type: 'square', color: 'green', size: 22, top: '46%', left: '-1%', rotate: 25, hideOnPhone: true },
-  { type: 'half', color: 'blue', size: 70, top: '2%', right: '2%', rotate: 200, hideOnPhone: true },
 ]
 
 // Mailing list signup. On the homepage it's an h2 section the navbar links to

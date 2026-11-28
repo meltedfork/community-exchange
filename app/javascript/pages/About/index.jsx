@@ -6,9 +6,6 @@ import './styles.css'
 const SHAPES = [
   { type: 'circle', color: 'pink', size: 110, top: '2rem', left: '-8%', hideOnPhone: true },
   { type: 'plus', color: 'green', size: 32, top: '40%', right: '-4%', rotate: 15, hideOnPhone: true },
-  { type: 'triangle', color: 'yellow', size: 70, bottom: '6rem', left: '-5%', rotate: -12, hideOnPhone: true },
-  { type: 'circle', color: 'blue', size: 20, top: '22%', right: '-2%', hideOnPhone: true },
-  { type: 'square', color: 'orange', size: 44, bottom: '12%', right: '-6%', rotate: 20, hideOnPhone: true },
 ]
 
 export default function About() {

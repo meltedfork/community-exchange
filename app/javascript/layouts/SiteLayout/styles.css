@@ -80,29 +80,31 @@
   }
 }
 
-/* Home button: a teal badge like the logo */
+/* Home button: the teal badge flipped. White with a primary outline and
+   icon, thin light line inside; fills with teal on hover. */
 .site-navbar .nb-navbar-menu .site-nav-icon {
   align-items: center;
-  background: var(--badge-bg);
-  border: 0;
+  background: #ffffff;
+  border: 3px solid var(--badge-bg);
   border-radius: 10px;
-  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
-  color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--badge-line), 3px 3px 0 var(--ink);
+  box-sizing: border-box;
+  color: var(--primary-dark);
   display: inline-flex;
   height: 2.75rem;
   justify-content: center;
   padding: 0;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   width: 2.75rem;
-  transform: rotate(-3deg);
 }
 
 .site-navbar .nb-navbar-menu .site-nav-icon:hover,
 .site-navbar .nb-navbar-menu .site-nav-icon:focus-visible {
-  box-shadow: var(--badge-ring), 1px 1px 0 var(--ink);
+  background: var(--badge-bg);
+  box-shadow: inset 0 0 0 2px var(--badge-line), 1px 1px 0 var(--ink);
   color: #ffffff;
-  transform: translate(2px, 2px) rotate(0deg);
+  transform: translate(2px, 2px);
 }
 
 .site-navbar .site-nav-icon svg {

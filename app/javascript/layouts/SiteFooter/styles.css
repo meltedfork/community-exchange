@@ -23,8 +23,8 @@
   padding: 0;
 }
 
-/* Primary badges like the navbar home button and FAQ button: thin light
-   line inside, tilted. The hard shadow is white so it shows on the black footer. */
+/* Primary badges like the buttons: thin light line inside, level (buttons
+   don't tilt). The hard shadow is white so it shows on the black footer. */
 .site-footer-icon {
   display: flex;
   align-items: center;
@@ -35,19 +35,14 @@
   border-radius: 10px;
   box-shadow: var(--badge-ring), 4px 4px 0 #ffffff;
   color: #ffffff;
-  transform: rotate(-3deg);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.site-footer-social li:nth-child(even) .site-footer-icon {
-  transform: rotate(3deg);
 }
 
 .site-footer-icon:hover,
 .site-footer-icon:focus-visible {
   box-shadow: var(--badge-ring), 2px 2px 0 #ffffff;
   color: #ffffff;
-  transform: translate(2px, 2px) rotate(0deg);
+  transform: translate(2px, 2px);
 }
 
 .site-footer-icon svg {
