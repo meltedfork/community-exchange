@@ -10,21 +10,23 @@
 }
 
 .about-sticker {
-  margin: 0 0 1rem;
-  background: var(--primary);
-  border: var(--border);
-  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--badge-bg);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
   color: #ffffff;
+  font-family: var(--font-heading);
+  margin: 0 0 1rem;
   font-weight: 800;
   letter-spacing: 0.05em;
-  padding: 0.35rem 0.9rem;
+  padding: 0.45rem 0.9rem;
   text-transform: uppercase;
   transform: rotate(-3deg);
 }
 
 .about-title {
   margin: 0 0 2.5rem;
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 1.05;

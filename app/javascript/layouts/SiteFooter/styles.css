@@ -23,18 +23,18 @@
   padding: 0;
 }
 
-/* Colored sticker squares with a hard white shadow, tilted like the rest of the site */
+/* Primary badges like the navbar home button and FAQ button: thin light
+   line inside, tilted. The hard shadow is white so it shows on the black footer. */
 .site-footer-icon {
-  --tone: var(--secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
-  background: var(--tone);
-  border: 3px solid #ffffff;
-  box-shadow: 4px 4px 0 #ffffff;
-  color: var(--ink);
+  background: var(--badge-bg);
+  border-radius: 10px;
+  box-shadow: var(--badge-ring), 4px 4px 0 #ffffff;
+  color: #ffffff;
   transform: rotate(-3deg);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -45,8 +45,8 @@
 
 .site-footer-icon:hover,
 .site-footer-icon:focus-visible {
-  box-shadow: 2px 2px 0 #ffffff;
-  color: var(--ink);
+  box-shadow: var(--badge-ring), 2px 2px 0 #ffffff;
+  color: #ffffff;
   transform: translate(2px, 2px) rotate(0deg);
 }
 
@@ -54,10 +54,6 @@
   width: 1.75rem;
   height: 1.75rem;
 }
-
-.site-footer-icon-yellow { --tone: var(--secondary); }
-.site-footer-icon-blue { --tone: #8cc8ea; }
-.site-footer-icon-pink { --tone: var(--accent-pink); }
 
 .site-footer-copy {
   font-family: var(--font-display);

@@ -54,29 +54,24 @@
   text-decoration: none;
 }
 
-/* Text links get a transparent border and padding up front, so the sticker
+/* Text links get a transparent border and padding up front, so the badge
    on hover doesn't shift the menu */
 .site-navbar .nb-navbar-menu a:not(.site-nav-icon) {
-  --tile: var(--secondary);
   display: inline-block;
   border: 3px solid transparent;
+  border-radius: 10px;
   padding: 0.1rem 0.65rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-/* Each link gets its own sticker color, like the donate category labels */
-.site-navbar .nb-navbar-menu li:nth-child(2) a { --tile: var(--accent-pink); }
-.site-navbar .nb-navbar-menu li:nth-child(3) a { --tile: var(--accent-green); }
-.site-navbar .nb-navbar-menu li:nth-child(4) a { --tile: #f59a52; }
-
-/* Hover or keyboard focus: the link becomes a colored sticker */
+/* Hover or keyboard focus: the link becomes the same primary badge as the
+   labels (thin light line inside, hard shadow) */
 .site-navbar .nb-navbar-menu a:not(.site-nav-icon):hover,
 .site-navbar .nb-navbar-menu a:not(.site-nav-icon):focus-visible {
-  background: var(--tile);
-  border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  color: var(--ink);
-  transform: rotate(-2deg);
+  background: var(--badge-bg);
+  border-color: var(--badge-bg);
+  box-shadow: inset 0 0 0 2px var(--badge-line), 3px 3px 0 var(--ink);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,27 +80,28 @@
   }
 }
 
-/* Home button: a yellow sticker square, same style as the footer icons */
+/* Home button: a teal badge like the logo */
 .site-navbar .nb-navbar-menu .site-nav-icon {
   align-items: center;
-  background: var(--secondary);
-  border: var(--border);
-  box-shadow: 3px 3px 0 var(--ink);
-  color: var(--ink);
+  background: var(--badge-bg);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
+  color: #ffffff;
   display: inline-flex;
   height: 2.75rem;
   justify-content: center;
   padding: 0;
   text-decoration: none;
-  transform: rotate(-3deg);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   width: 2.75rem;
+  transform: rotate(-3deg);
 }
 
 .site-navbar .nb-navbar-menu .site-nav-icon:hover,
 .site-navbar .nb-navbar-menu .site-nav-icon:focus-visible {
-  box-shadow: 1px 1px 0 var(--ink);
-  color: var(--ink);
+  box-shadow: var(--badge-ring), 1px 1px 0 var(--ink);
+  color: #ffffff;
   transform: translate(2px, 2px) rotate(0deg);
 }
 

@@ -9,8 +9,19 @@
   --link: #B5451B;
   --link-hover: #8F3514;
 
+  /* Badge look from the logo (art_supplies_logonav.png), in the primary color.
+     The logo's own teal is #0d6672 if you ever want it back. */
+  --badge-bg: var(--primary);
+  --badge-line: #a9dbce;
+
   /* Type */
   --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  /* Tall, narrow lettering like the logo */
+  --font-heading: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+
+  /* Teal badge like the logo: thin light line inset from the edge, plus the
+     site's hard shadow. Use with background: var(--badge-bg) */
+  --badge-ring: inset 0 0 0 3px var(--badge-bg), inset 0 0 0 5px var(--badge-line);
 
   /* Base */
   --paper: #fff8ec;
@@ -63,4 +74,12 @@ a:hover {
 /* Respect the "reduce motion" setting everywhere */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* Page and section headings use the logo's condensed lettering */
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }

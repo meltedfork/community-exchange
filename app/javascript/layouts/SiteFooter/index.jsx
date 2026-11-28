@@ -33,9 +33,9 @@ export default function SiteFooter() {
   const year = new Date().getFullYear()
 
   const links = [
-    site.email && { href: `mailto:${site.email}`, label: `Email us at ${site.email}`, icon: <MailIcon />, tone: 'yellow' },
-    site.facebook_url && { href: site.facebook_url, label: 'Facebook', icon: <FacebookIcon />, tone: 'blue', external: true },
-    site.instagram_url && { href: site.instagram_url, label: 'Instagram', icon: <InstagramIcon />, tone: 'pink', external: true },
+    site.email && { href: `mailto:${site.email}`, label: `Email us at ${site.email}`, icon: <MailIcon /> },
+    site.facebook_url && { href: site.facebook_url, label: 'Facebook', icon: <FacebookIcon />, external: true },
+    site.instagram_url && { href: site.instagram_url, label: 'Instagram', icon: <InstagramIcon />, external: true },
   ].filter(Boolean)
 
   return (
@@ -46,7 +46,7 @@ export default function SiteFooter() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`site-footer-icon site-footer-icon-${link.tone}`}
+                className="site-footer-icon"
                 aria-label={link.external ? `${link.label} (opens in a new tab)` : link.label}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
               >

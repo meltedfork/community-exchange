@@ -67,21 +67,24 @@
   background: var(--paper);
 }
 
-/* Plus icon in a yellow sticker square; turns into an x when open */
+/* Plus icon on a primary badge, same style as the navbar home button
+   (tilted, thin light line inside); turns into an x when open */
 .faq-trigger svg {
   flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0.35rem;
-  background: var(--secondary);
-  border: var(--border);
-  box-shadow: 2px 2px 0 var(--ink);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  background: var(--badge-bg);
+  border-radius: 10px;
+  box-shadow: var(--badge-ring), 3px 3px 0 var(--ink);
   box-sizing: border-box;
+  color: #ffffff;
+  transform: rotate(-3deg);
   transition: transform 0.2s ease;
 }
 
 .faq-trigger[data-state='open'] svg {
-  transform: rotate(45deg);
+  transform: rotate(42deg);
 }
 
 .faq-answer {
