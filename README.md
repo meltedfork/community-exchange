@@ -87,6 +87,7 @@ app/javascript/
 
 - A controller's `render inertia: "Home"` loads `pages/Home/index.jsx`. Each page is listed in `entrypoints/site.jsx`, so add a line there when you add a page folder.
 - Page data comes from controller concerns, for example `EventConcern` for events and `ParticipateConcern` for the How To Participate cards.
+- Site-wide contact details (email, social links, unsubscribe link) live in `config/site.yml`. Rails reads them as `Rails.configuration.x.site`, and every page gets them as `props.site`. Restart the server after editing.
 - The new homepage is at `http://localhost:3000/home` while it's in progress.
 
 ## Build and Test

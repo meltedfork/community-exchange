@@ -1,8 +1,6 @@
 module DonateConcern
   extend ActiveSupport::Concern
 
-  DONATION_EMAIL = SiteInfoConcern::CONTACT_EMAIL
-
   # color is a name the React side turns into a tile color
   DONATION_CATEGORIES = [
     {
@@ -75,7 +73,8 @@ module DonateConcern
     DONATION_CATEGORIES
   end
 
+  # From config/site.yml
   def donation_email
-    DONATION_EMAIL
+    Rails.configuration.x.site.email
   end
 end

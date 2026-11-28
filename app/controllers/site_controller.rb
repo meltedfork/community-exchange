@@ -1,10 +1,9 @@
 class SiteController < ApplicationController
-  include SiteInfoConcern
-
   layout "site"
 
-  # Available on every Inertia page as props.site
+  # Contact details and links from config/site.yml, available on every
+  # Inertia page as props.site
   inertia_share do
-    { site: site_info }
+    { site: Rails.configuration.x.site.to_h }
   end
 end

@@ -19,5 +19,8 @@ module CommunityExchange
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Site-wide contact details and links, from config/site.yml
+    config.x.site = config_for(:site)
   end
 end
