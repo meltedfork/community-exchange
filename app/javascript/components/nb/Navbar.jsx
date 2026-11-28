@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react'
 
+// items: { href, label, ariaLabel?, linkClassName?, itemClassName?, current?, inertia?, external? }
+// inertia: true  -> rendered with linkComponent (e.g. Inertia's <Link>) for in-app pages
+// external: true -> plain <a> that opens in a new tab
+// otherwise      -> plain <a> (full page load, e.g. old ERB pages)
 export default function Navbar({
   brand,
   items = [],
   className = '',
   toggleLabel = 'Menu',
   toggleAriaLabel = 'Toggle navigation',
+  linkComponent: LinkComponent = 'a',
 }) {
   const [open, setOpen] = useState(false)
 
@@ -36,18 +41,24 @@ export default function Navbar({
         </button>
       </div>
       <ul id="nb-navbar-menu" className={`nb-navbar-menu${open ? ' is-open' : ''}`}>
-        {items.map((item) => (
-          <li key={item.href} className={item.itemClassName}>
-            <a
-              href={item.href}
-              aria-current={item.current ? 'page' : undefined}
-              aria-label={item.ariaLabel}
-              className={item.linkClassName}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
+        {items.map((item) => {
+          const Tag = item.inertia ? LinkComponent : 'a'
+          return (
+            <li key={item.href} className={item.itemClassName}>
+              <Tag
+                href={item.href}
+                aria-current={item.current ? 'page' : undefined}
+                aria-label={item.ariaLabel}
+                className={item.linkClassName}
+                onClick={() => setOpen(false)}
+                {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
+                {item.label}
+                {item.external && <span className="nb-visually-hidden"> (opens in a new tab)</span>}
+              </Tag>
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

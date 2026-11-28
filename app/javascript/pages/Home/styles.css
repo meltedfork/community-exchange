@@ -1,87 +1,5 @@
 /* Uses shared tokens from app/javascript/styles/theme.css */
 
-.home-navbar {
-  background: #ffffff;
-  border: 0;
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--primary);
-  box-shadow: none;
-  border-radius: 0 0 12px 12px;
-  padding: 0.6rem 1rem;
-  position: relative;
-}
-
-.home-navbar .nb-navbar-row {
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.home-brand-link {
-  display: inline-flex;
-  text-decoration: none;
-}
-
-.home-brand-logo {
-  display: block;
-  height: 58px;
-  width: auto;
-}
-
-.home-navbar .nb-navbar-toggle {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  color: #1d2434;
-  font-size: 2rem;
-  line-height: 1;
-  padding: 0.1rem 0.25rem;
-}
-
-.home-navbar .nb-navbar-menu {
-  justify-content: center;
-}
-
-.home-navbar .nb-navbar-menu a {
-  color: #1b2438;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1.8vw, 2rem);
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.home-navbar .nb-navbar-menu a:hover,
-.home-navbar .nb-navbar-menu a:focus {
-  color: var(--primary-dark);
-}
-
-.home-navbar .home-nav-icon {
-  align-items: center;
-  border: 2px solid currentColor;
-  border-radius: 0.75rem;
-  display: inline-flex;
-  font-size: 1.4rem;
-  justify-content: center;
-  line-height: 1;
-  min-height: 2.2rem;
-  min-width: 2.2rem;
-  padding: 0;
-  text-decoration: none;
-}
-
-@media (min-width: 900px) {
-  .home-navbar {
-    min-height: 82px;
-  }
-
-  .home-navbar .nb-navbar-menu {
-    left: 50%;
-    margin: 0;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }
-}
-
 .hero {
   max-width: 1200px;
   margin: 0 auto;
@@ -121,11 +39,6 @@
 .hero-title {
   margin: 0;
   line-height: 0;
-}
-
-/* Oversized jar behind the logo, so the logo reads like a sticker on the glass */
-#main {
-  overflow: clip; /* keeps the jar from spilling over the navbar or sideways */
 }
 
 .hero-jar {
@@ -328,25 +241,6 @@
 
 /* Phones: stack and calm the collage down */
 @media (max-width: 700px) {
-  .home-brand-logo {
-    height: 48px;
-  }
-
-  .home-navbar .nb-navbar-menu {
-    margin-top: 0.65rem;
-    justify-content: start;
-  }
-
-  .home-navbar .nb-navbar-menu a {
-    display: inline-block;
-    font-size: 1.2rem;
-  }
-
-  .home-navbar .home-nav-icon {
-    min-height: 2rem;
-    min-width: 2rem;
-  }
-
   .hero { padding-top: 2.5rem; }
   .hero-collage { min-height: 340px; }
   .hero-photo-1 { width: 62%; height: 170px; }

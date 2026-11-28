@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client'
 // Add a line here when you add a page folder.
 const pages = {
   Home: () => import('../pages/Home/index.jsx'),
+  About: () => import('../pages/About/index.jsx'),
   Hello: () => import('../pages/Hello/index.jsx'),
 }
 

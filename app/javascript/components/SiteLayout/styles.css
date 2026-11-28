@@ -1,0 +1,116 @@
+/* Site-wide navbar, used by SiteLayout on every page */
+
+/* Clips oversized background art (the jar) so it can't spill over the navbar or sideways */
+#main {
+  overflow: clip;
+}
+
+.site-navbar {
+  background: #ffffff;
+  border: 0;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--primary);
+  box-shadow: none;
+  border-radius: 0 0 12px 12px;
+  padding: 0.6rem 1rem;
+  position: relative;
+}
+
+.site-navbar .nb-navbar-row {
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-brand-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.site-brand-logo {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+
+.site-navbar .nb-navbar-toggle {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #1d2434;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.1rem 0.25rem;
+}
+
+.site-navbar .nb-navbar-menu {
+  justify-content: center;
+}
+
+.site-navbar .nb-navbar-menu a {
+  color: #1b2438;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.8vw, 2rem);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-navbar .nb-navbar-menu a:hover,
+.site-navbar .nb-navbar-menu a:focus {
+  color: var(--primary-dark);
+}
+
+.site-navbar .site-nav-icon {
+  align-items: center;
+  border: 2px solid currentColor;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  font-size: 1.4rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 2.2rem;
+  min-width: 2.2rem;
+  padding: 0;
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .site-navbar {
+    min-height: 82px;
+  }
+
+  .site-navbar .nb-navbar-menu {
+    left: 50%;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Current page link in the navbar */
+.site-navbar .nb-navbar-menu a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 700px) {
+  .site-brand-logo {
+    height: 48px;
+  }
+
+  .site-navbar .nb-navbar-menu {
+    margin-top: 0.65rem;
+    justify-content: start;
+  }
+
+  .site-navbar .nb-navbar-menu a {
+    display: inline-block;
+    font-size: 1.2rem;
+  }
+
+  .site-navbar .site-nav-icon {
+    min-height: 2rem;
+    min-width: 2rem;
+  }
+}

@@ -1,0 +1,124 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 4rem 1.5rem 5.5rem;
+}
+
+/* Full-width wrapper so the jar can line up with the homepage's */
+.about-page {
+  position: relative;
+}
+
+/* Same oversized jar as the homepage */
+.about-page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -24rem;
+  left: -29rem;
+  width: 63rem; /* jar size; height follows from aspect-ratio */
+  aspect-ratio: 1213 / 2300;
+  background: url('~/images/art_supplies_jar.png') center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+.about-sticker {
+  margin: 0 0 1rem;
+  background: var(--primary);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.9rem;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.about-title {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+}
+
+/* The story on one white page, tilted a touch */
+.about-card {
+  background: #ffffff;
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 2.25rem 2.5rem 1rem;
+  transform: rotate(-0.5deg);
+}
+
+.about-card p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin: 0 0 1.4rem;
+}
+
+/* Marker-style highlight on the community numbers */
+.about-highlight {
+  background: linear-gradient(transparent 55%, var(--secondary) 55%);
+  padding: 0 0.15em;
+}
+
+/* The closing line as a yellow sticky note */
+.about-quote {
+  margin: -0.75rem 0 2.5rem;
+  max-width: 34rem;
+  background: var(--secondary);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  transform: rotate(1.5deg);
+  position: relative;
+}
+
+.about-quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.about-button-secondary {
+  background: #ffffff;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 0.45rem 0.9rem;
+  text-decoration: none;
+}
+
+.about-button-secondary:hover {
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    padding: 1.5rem 1.25rem 0.5rem;
+  }
+
+  .about-card p {
+    font-size: 1.1rem;
+  }
+}
