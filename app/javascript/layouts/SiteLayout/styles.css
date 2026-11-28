@@ -1,6 +1,6 @@
 /* Site-wide navbar, used by SiteLayout on every page */
 
-/* Clips oversized background art (the jar) so it can't spill over the navbar or sideways */
+/* Clips background art (shapes peeking off the edges) so it can't spill over the navbar or sideways */
 #main {
   overflow: clip;
 }

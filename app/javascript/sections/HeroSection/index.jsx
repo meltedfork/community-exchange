@@ -2,15 +2,23 @@ import heroLogo from '~/images/art_supplies_logo.png'
 import heroPhoto from '~/images/art_supplies_bkgrd.png'
 import swapTable from '~/images/swap-table.jpg'
 import yarnBin from '~/images/yarn-bin.jpg'
+import DecorShapes from '~/components/DecorShapes'
 import './styles.css'
+
+// Faded shapes behind the logo, where the jar used to be
+const SHAPES = [
+  { type: 'circle', color: 'blue', size: 220, top: '16%', left: '-8%' },
+  { type: 'half', color: 'yellow', size: 130, bottom: '-1.5rem', left: '38%', rotate: -8, hideOnPhone: true },
+]
 
 // Top of the homepage. The <h1> is the logo image; its alt text is the page heading.
 export default function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
+        <DecorShapes shapes={SHAPES} />
         <p className="hero-sticker">Free art supplies</p>
-        <div className="hero-jar">
+        <div className="hero-logo-wrap">
           <h1 id="hero-title" className="hero-title">
             <img
               src={heroLogo}

@@ -1,4 +1,4 @@
-/* Homepage hero: logo on the jar, tagline, button and photo collage.
+/* Homepage hero: logo, tagline, button and photo collage.
    Uses shared tokens from app/javascript/styles/theme.css */
 
 .hero {
@@ -32,7 +32,7 @@
   box-shadow: 3px 3px 0 var(--ink);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   transform: rotate(-3deg);
-  /* sits on top of the jar and the top edge of the logo */
+  /* sits on top of the top edge of the logo */
   position: relative;
   z-index: 2;
 }
@@ -42,30 +42,16 @@
   line-height: 0;
 }
 
-.hero-jar {
+.hero-logo-wrap {
   position: relative;
-  isolation: isolate;
   width: 100%;
   max-width: 420px;
 }
 
-/* The jar sits at the bottom of the text column, behind everything in it */
+/* Anchor for the decorative shapes behind the logo (components/DecorShapes) */
 .hero-copy {
   position: relative;
-}
-
-.hero-copy::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  /* more negative = lower */
-  bottom: -79.5rem;
-  left: -14rem;
-  width: 63rem; /* jar size; height follows from aspect-ratio */
-  aspect-ratio: 1213 / 2300;
-  background: url('~/images/art_supplies_jar.png') center bottom / contain no-repeat;
-  transform: translateX(-8%);
-  pointer-events: none;
+  isolation: isolate;
 }
 
 .hero-logo {
