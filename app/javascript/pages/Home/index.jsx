@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react'
 import EventsSection from '~/sections/EventsSection'
 import PastEventsSection from '~/sections/PastEventsSection'
+import MissionSection from '~/sections/MissionSection'
 import ParticipateSection from '~/sections/ParticipateSection'
 import DonateSection from '~/sections/DonateSection'
 import FaqSection from '~/sections/FaqSection'
@@ -68,17 +69,7 @@ export default function Home({
       <EventsSection events={events} />
       <PastEventsSection events={past_events} />
 
-      <section id="more-info" className="next-section">
-        <div className="next-section-inner">
-          <h2>Free Art + Craft Supplies for Everyone!</h2>
-          <p>
-            We are a community organization for sharing new and gently-used art and craft supplies to build community, spread creativity,
-            and encourage sustainability. All of the supplies are shared through community donations, and everyone is welcome to
-            participate, regardless of whether you donate.
-          </p>
-          <a href="#participate" className="nb-button primary next-cta">Join Us</a>
-        </div>
-      </section>
+      <MissionSection />
 
       <ParticipateSection items={participate_items} />
       <DonateSection categories={donation_categories} email={donation_email} />
