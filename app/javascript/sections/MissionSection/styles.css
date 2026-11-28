@@ -4,14 +4,67 @@
   text-align: center;
 }
 
+/* Photo card on the left, mission box on the right */
+.mission-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
 .mission-inner {
+  flex: 1 1 520px;
+  min-width: 0;
   background: #ffffff;
   border: var(--border);
   border-radius: 16px;
   box-shadow: var(--shadow);
-  margin: 0 auto;
-  max-width: 980px;
   padding: 3rem 2rem;
+}
+
+/* Same look as the hero collage cards: white frame, border, shadow, tape */
+.mission-photo {
+  position: relative;
+  flex: 0 1 320px;
+  height: 360px;
+  background: #ffffff;
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  transform: rotate(-4deg);
+}
+
+.mission-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%; /* which part of the photo shows */
+  border: 2px solid var(--ink);
+}
+
+.mission-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  background: rgba(244, 185, 66, 0.8);
+  border: 2px solid var(--ink);
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+/* Phones: photo above the box, shorter */
+@media (max-width: 700px) {
+  .mission-photo {
+    flex-basis: 100%;
+    max-width: 320px;
+    height: 220px;
+  }
 }
 
 .mission-section h2 {
