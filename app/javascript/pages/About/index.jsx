@@ -57,8 +57,8 @@ export default function About() {
         </blockquote>
 
         <div className="about-actions">
-          <Link href="/home#next-event" className="nb-button primary">See upcoming events</Link>
-          <Link href="/home#donations" className="about-button-secondary">How to donate</Link>
+          <Link href="/#next-event" className="nb-button primary">See upcoming events</Link>
+          <Link href="/#donations" className="about-button-secondary">How to donate</Link>
         </div>
       </section>
     </>

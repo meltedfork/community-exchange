@@ -71,7 +71,7 @@ Then rebuild with `npm run dev:restart`.
 
 ## Frontend Structure
 
-The site uses Inertia + React (`app/javascript`). `/` redirects to `/home`, and the old `/pages/landing`, `/pages/about` and `/pages/signup` URLs redirect to their new pages.
+The site uses Inertia + React (`app/javascript`). The homepage is `/`. Old URLs (`/home`, `/pages/landing`, `/pages/about`, `/pages/signup`) redirect to their new pages.
 
 ```text
 app/javascript/
@@ -90,7 +90,7 @@ app/javascript/
 - Events live in `app/controllers/concerns/event_concern.rb` for now, until they move to the database.
 - Small models in `app/models/` read those files: `DonationCategory.all`, `FaqItem.all`. Controllers pass them to pages as props.
 - Site-wide contact details (email, social links, unsubscribe link) live in `config/site.yml`. Rails reads them as `Rails.configuration.x.site`, and every page gets them as `props.site`. Restart the server after editing.
-- The new homepage is at `http://localhost:3000/home` while it's in progress.
+- The homepage is at `http://localhost:3000`.
 
 ## Build and Test
 

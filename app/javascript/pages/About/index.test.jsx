@@ -37,8 +37,8 @@ describe('About page', () => {
 
     const events = screen.getByRole('link', { name: 'See upcoming events' })
     const donate = screen.getByRole('link', { name: 'How to donate' })
-    expect(events).toHaveAttribute('href', '/home#next-event')
-    expect(donate).toHaveAttribute('href', '/home#donations')
+    expect(events).toHaveAttribute('href', '/#next-event')
+    expect(donate).toHaveAttribute('href', '/#donations')
     expect(events).toHaveAttribute('data-inertia-link')
   })
 

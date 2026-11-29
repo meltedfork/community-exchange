@@ -18,13 +18,13 @@ function renderAt(url) {
 
 describe('SiteLayout', () => {
   it('starts with a skip link to the main content', () => {
-    renderAt('/home')
+    renderAt('/')
 
     expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main')
   })
 
   it('puts the page inside <main id="main">', () => {
-    renderAt('/home')
+    renderAt('/')
     const main = screen.getByRole('main')
 
     expect(main).toHaveAttribute('id', 'main')
@@ -32,23 +32,23 @@ describe('SiteLayout', () => {
   })
 
   it('has the primary navigation with all menu links', () => {
-    renderAt('/home')
+    renderAt('/')
     const nav = screen.getByRole('navigation', { name: 'Primary' })
 
-    expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/home')
+    expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
     expect(within(nav).getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/about')
-    expect(within(nav).getByRole('link', { name: 'Sign Up' })).toHaveAttribute('href', '/home#signup')
+    expect(within(nav).getByRole('link', { name: 'Sign Up' })).toHaveAttribute('href', '/#signup')
   })
 
   it('links the logo home, named after the site', () => {
     renderAt('/about')
 
     const logo = screen.getByRole('img', { name: 'Foobar Exchange home' })
-    expect(logo.closest('a')).toHaveAttribute('href', '/home')
+    expect(logo.closest('a')).toHaveAttribute('href', '/')
   })
 
   it('uses in-site links for site pages and a new tab for the donation page', () => {
-    renderAt('/home')
+    renderAt('/')
 
     expect(screen.getByRole('link', { name: 'About Us' })).toHaveAttribute('data-inertia-link')
     const donate = screen.getByRole('link', { name: 'Make a Donation (opens in a new tab)' })
@@ -57,7 +57,7 @@ describe('SiteLayout', () => {
   })
 
   it('marks the current page, ignoring query strings and #anchors', () => {
-    renderAt('/home?ref=flyer#faqs')
+    renderAt('/?ref=flyer#faqs')
 
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'About Us' })).not.toHaveAttribute('aria-current')
@@ -67,7 +67,7 @@ describe('SiteLayout', () => {
 
   it('opens and closes the mobile menu, including with Escape', async () => {
     const user = userEvent.setup()
-    renderAt('/home')
+    renderAt('/')
     const toggle = screen.getByRole('button', { name: 'Toggle site navigation' })
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
@@ -78,7 +78,7 @@ describe('SiteLayout', () => {
   })
 
   it('announces page changes and moves focus to the content, but not on first load', () => {
-    renderAt('/home')
+    renderAt('/')
     document.title = 'About Us | The Community Exchange'
     const main = screen.getByRole('main')
 
@@ -94,7 +94,7 @@ describe('SiteLayout', () => {
   })
 
   it('includes the site footer', () => {
-    renderAt('/home')
+    renderAt('/')
 
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })

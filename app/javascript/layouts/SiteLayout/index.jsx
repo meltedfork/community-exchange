@@ -23,9 +23,9 @@ export default function SiteLayout({ children }) {
   const donateUrl = 'https://www.paypal.com/pool/9g3mvR5vom'
 
   const items = [
-    { href: '/home', label: <HomeIcon />, ariaLabel: 'Home', linkClassName: 'site-nav-icon', inertia: true },
+    { href: '/', label: <HomeIcon />, ariaLabel: 'Home', linkClassName: 'site-nav-icon', inertia: true },
     { href: '/about', label: 'About Us', inertia: true },
-    { href: '/home#signup', label: 'Sign Up', inertia: true },
+    { href: '/#signup', label: 'Sign Up', inertia: true },
     { href: donateUrl, label: 'Make a Donation', external: true },
   ].map((item) => ({ ...item, current: item.inertia && item.href === path }))
 
@@ -39,7 +39,7 @@ export default function SiteLayout({ children }) {
         toggleAriaLabel="Toggle site navigation"
         linkComponent={Link}
         brand={
-          <Link href="/home" className="site-brand-link">
+          <Link href="/" className="site-brand-link">
             <img src={navLogo} alt={`${props.site?.name ?? 'The Community Exchange'} home`} className="site-brand-logo" />
           </Link>
         }

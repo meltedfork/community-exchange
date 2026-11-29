@@ -22,7 +22,7 @@ const props = {
 }
 
 function renderHome(overrides = {}) {
-  mockPage({ url: '/home', props: { site } })
+  mockPage({ url: '/', props: { site } })
   return render(<Home {...props} {...overrides} />)
 }
 
@@ -102,7 +102,7 @@ describe('Home page', () => {
   })
 
   it('uses the site layout (navbar, main, footer)', () => {
-    mockPage({ url: '/home', props: { site } })
+    mockPage({ url: '/', props: { site } })
     render(Home.layout(<Home {...props} />))
 
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument()
