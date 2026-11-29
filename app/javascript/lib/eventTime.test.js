@@ -1,15 +1,11 @@
 import { buildIcs, formatTime, formatTimeRange } from './eventTime'
+import { event as baseEvent } from '~/test/fixtures/events'
 
+// Semicolon and comma on purpose: the calendar file must escape them
 const event = {
-  id: '2026-12-05-supplies',
+  ...baseEvent,
   title: 'Free Art Supplies; winter edition',
   description: 'Yarn, paper, more',
-  starts_at: '2026-12-05T14:00:00-06:00',
-  ends_at: '2026-12-05T16:00:00-06:00',
-  room: 'Lobby Community Space',
-  venue: 'Oak Park Main Library',
-  address: '834 Lake Street, Oak Park IL 60301',
-  map_url: 'https://maps.app.goo.gl/qHZe9i2pKYMZ8giE6',
 }
 
 describe('formatTime', () => {
@@ -70,12 +66,12 @@ describe('buildIcs', () => {
   it('escapes commas and semicolons', () => {
     expect(ics).toContain('SUMMARY:Free Art Supplies\\; winter edition')
     expect(ics).toContain(
-      'LOCATION:Lobby Community Space\\, Oak Park Main Library\\, 834 Lake Street\\, Oak Park IL 60301'
+      'LOCATION:Foobar Room\\, Foobar Library\\, 123 Example Street\\, Springfield IL 00000'
     )
   })
 
   it('includes the map link', () => {
-    expect(ics).toContain('URL:https://maps.app.goo.gl/qHZe9i2pKYMZ8giE6')
+    expect(ics).toContain('URL:https://example.com/map')
   })
 })
 

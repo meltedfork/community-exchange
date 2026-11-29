@@ -2,25 +2,13 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import EventCard from '.'
 import { downloadIcs } from '~/lib/eventTime'
+import { event } from '~/test/fixtures/events'
 
 // Keep the real time formatting, but don't actually download a file
 vi.mock('~/lib/eventTime', async (importOriginal) => ({
   ...(await importOriginal()),
   downloadIcs: vi.fn(),
 }))
-
-const event = {
-  id: '2026-12-05-supplies',
-  title: 'Free Art Supplies',
-  description: 'Get ready for a crafty winter.',
-  starts_at: '2026-12-05T14:00:00-06:00',
-  ends_at: '2026-12-05T16:00:00-06:00',
-  free: true,
-  room: 'Lobby Community Space',
-  venue: 'Oak Park Main Library',
-  address: '834 Lake Street, Oak Park IL 60301',
-  map_url: 'https://maps.app.goo.gl/qHZe9i2pKYMZ8giE6',
-}
 
 describe('EventCard', () => {
   it('is an article named by its title heading', () => {
@@ -37,8 +25,8 @@ describe('EventCard', () => {
     expect(screen.getByText('Get ready for a crafty winter.')).toBeInTheDocument()
     // Screen readers also hear "Time:" and "Location:" before these
     expect(card).toHaveTextContent('Time: 2pm to 4pm')
-    expect(card).toHaveTextContent('Location: Lobby Community Space')
-    expect(screen.getByText('Oak Park Main Library, 834 Lake Street, Oak Park IL 60301')).toBeInTheDocument()
+    expect(card).toHaveTextContent('Location: Foobar Room')
+    expect(screen.getByText('Foobar Library, 123 Example Street, Springfield IL 00000')).toBeInTheDocument()
   })
 
   it('shows the FREE sticker only for free events', () => {
@@ -52,7 +40,7 @@ describe('EventCard', () => {
   it('links to directions in a new tab, and says so to screen readers', () => {
     render(<EventCard event={event} />)
     const link = screen.getByRole('link', {
-      name: 'Get directions to Oak Park Main Library (opens in a new tab)',
+      name: 'Get directions to Foobar Library (opens in a new tab)',
     })
 
     expect(link).toHaveAttribute('href', event.map_url)
@@ -94,6 +82,6 @@ describe('EventCard', () => {
 
     expect(container.querySelector('time')).toBeNull()
     expect(card).not.toHaveTextContent('Time:')
-    expect(card).toHaveTextContent('Location: Lobby Community Space')
+    expect(card).toHaveTextContent('Location: Foobar Room')
   })
 })
