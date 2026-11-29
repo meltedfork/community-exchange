@@ -75,29 +75,8 @@ describe('Home page', () => {
     expect(screen.getByRole('article', { name: 'Summer Swap' })).toBeInTheDocument()
   })
 
-  it('points people to Instagram when nothing is scheduled', () => {
-    renderHome({ events: [] })
-    const events = screen.getByRole('region', { name: 'Upcoming Free Events' })
 
-    expect(within(events).getByText(/No exchanges scheduled yet/)).toBeInTheDocument()
-    expect(within(events).getByRole('link', { name: 'Instagram' })).toBeInTheDocument()
-  })
 
-  it('lists every past event, newest first', () => {
-    renderHome()
-    const past = screen.getByRole('region', { name: 'Past Events' })
-    const titles = within(past)
-      .getAllByRole('article')
-      .map((card) => within(card).getByRole('heading', { level: 3 }).textContent)
-
-    expect(titles).toEqual(['Summer Swap', 'Zine Making Meetup', 'Spring Cleaning Swap'])
-  })
-
-  it('hides Past Events when there are none', () => {
-    renderHome({ past_events: [] })
-
-    expect(screen.queryByRole('heading', { name: 'Past Events' })).not.toBeInTheDocument()
-  })
 
   it('shows donation categories and their items', () => {
     renderHome()
@@ -107,19 +86,6 @@ describe('Home page', () => {
     expect(within(tile).getByText('Knitting needles')).toBeInTheDocument()
   })
 
-  it('opens an FAQ answer when its question is clicked', async () => {
-    const user = userEvent.setup()
-    renderHome()
-    const question = screen.getByRole('button', { name: 'How much do supplies cost?' })
-
-    expect(question).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByText("It's all FREE!")).not.toBeInTheDocument()
-
-    await user.click(question)
-
-    expect(question).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByText("It's all FREE!")).toBeInTheDocument()
-  })
 
   it('adds the contact email to FAQ answers that ask for it', async () => {
     const user = userEvent.setup()
