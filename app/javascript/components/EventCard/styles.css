@@ -153,16 +153,75 @@
   padding: 0.75rem 1.5rem;
 }
 
-/* Phones: calendar on top, buttons full width */
+/* Phones: small calendar beside the title, details below, buttons side by side */
 @media (max-width: 640px) {
   .event-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'cal head'
+      'desc desc'
+      'meta meta'
+      'actions actions';
+    align-items: center;
+    gap: 1rem 1rem;
+    padding: 1.9rem 1.1rem 1.25rem;
+  }
+
+  /* Let the body's children sit in the card's grid */
+  .event-body { display: contents; }
+
+  .event-card .calendar-tile { grid-area: cal; width: 92px; }
+  .event-card .calendar-tile-binding { height: 14px; }
+  .event-card .calendar-tile-month { font-size: 0.72rem; }
+  .event-card .calendar-tile-day { font-size: 2.6rem; }
+  .event-card .calendar-tile-weekday { font-size: 0.65rem; }
+
+  .event-head {
+    grid-area: head;
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem 1.25rem 1.5rem;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .event-title { font-size: 1.35rem; }
+
+  .event-free {
+    font-size: 0.85rem;
+    padding: 0.15rem 0.55rem;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .event-desc {
+    grid-area: desc;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .event-meta {
+    grid-area: meta;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .event-meta li { font-size: 1rem; }
+  .event-meta svg { width: 22px; height: 22px; }
+
+  .event-actions {
+    grid-area: actions;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
   }
 
   .event-actions > * {
-    flex: 1 1 100%;
+    flex: 1 1 140px;
     text-align: center;
+  }
+
+  .event-actions .nb-button.primary,
+  .event-button-secondary {
+    font-size: 1rem;
+    padding: 0.65rem 0.75rem;
   }
 }

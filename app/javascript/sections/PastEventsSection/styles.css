@@ -90,8 +90,50 @@
   font-weight: 400;
 }
 
-@media (max-width: 520px) {
+/* Phones: a 2-column wall of small calendar tiles.
+   Past events are a quick look back, so tiles keep the date, title and
+   time, and drop the description and venue. */
+@media (max-width: 700px) {
+  .past-events-section {
+    padding: 3rem 1rem 3.5rem;
+  }
+
+  .past-events-intro {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
   .past-events-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .past-event-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 0.6rem 0.9rem;
+    border-width: 2px;
+    text-align: center;
+  }
+
+  .past-event-card .calendar-tile { width: 78px; }
+  .past-event-card .calendar-tile-month { font-size: 0.65rem; margin-top: 0.3rem; }
+  .past-event-card .calendar-tile-day { font-size: 2.1rem; }
+  .past-event-card .calendar-tile-weekday { font-size: 0.55rem; margin-bottom: 0.4rem; }
+
+  .past-event-body h3 {
+    font-size: 1rem;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+
+  .past-event-desc,
+  .past-event-meta span {
+    display: none;
+  }
+
+  .past-event-meta {
+    font-size: 0.85rem;
   }
 }

@@ -64,13 +64,9 @@
   transform: translateX(-50%) rotate(-6deg);
 }
 
-/* Phones: photo above the box, shorter */
+/* Phones: no photo, just the text box */
 @media (max-width: 700px) {
-  .mission-photo {
-    flex-basis: 100%;
-    max-width: 320px;
-    height: 220px;
-  }
+  .mission-photo { display: none; }
 }
 
 .mission-section h2 {
