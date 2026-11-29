@@ -100,7 +100,7 @@ body {
   color: var(--bs-body-color);
   text-align: var(--bs-body-text-align);
   background-color: var(--bs-body-bg);
-  background-image: url('art_supplies_bkgrd.jpg');
+  background-image: linear-gradient(135deg, rgba(11, 18, 32, 0.68) 0%, rgba(11, 18, 32, 0.56) 100%), var(--page-bg-url);
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -10838,7 +10838,7 @@ html {
 
 .callout {
   padding: 15rem 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%), url("../assets/img/bg-callout.jpg");
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -10981,4 +10981,202 @@ footer.footer .social-link:hover {
   line-height: 7.5rem;
   font-size: 2.25rem;
   box-shadow: 0 3px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Landing page hero refresh to match split-card layout. */
+.navbar {
+  --bs-bg-opacity: 1;
+  background-color: #ffffff;
+  border-bottom: 1px solid;
+  border-bottom-color: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity)) !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  min-height: 60px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.navbar .container-fluid {
+  min-height: 60px;
+  padding-left: 3.5rem;
+  padding-right: 2rem;
+}
+
+.navbar-home-trigger {
+  color: #0f172a;
+  font-size: 1.35rem;
+  left: 1.8rem;
+  line-height: 1;
+  padding: 0.25rem;
+  text-decoration: none;
+  z-index: 3;
+}
+
+.navbar-home-trigger:hover,
+.navbar-home-trigger:focus {
+  color: var(--bs-primary);
+}
+
+.navbar-brand-logo {
+  background-image: var(--nav-logo-url);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-block;
+  height: 58px;
+  margin: 0;
+  width: 214px;
+}
+
+.navbar-brand-logo-offset {
+  left: 3.9rem;
+  z-index: 2;
+}
+
+.navbar .navbar-nav {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.navbar .nav-link {
+  color: #0f172a;
+  font-weight: 600;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--bs-primary);
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    min-height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .navbar .container-fluid {
+    min-height: 56px;
+    padding-left: 1.75rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-home-trigger {
+    font-size: 1.2rem;
+    left: 0.9rem;
+  }
+
+  .navbar-brand-logo {
+    height: 52px;
+    width: 156px;
+  }
+
+  .navbar-brand-logo-offset {
+    left: 2.95rem;
+  }
+
+  .navbar .navbar-nav {
+    margin-left: 120px;
+  }
+}
+
+.masthead {
+  min-height: 34rem;
+  padding-top: 8rem;
+  padding-bottom: 7rem;
+  background: linear-gradient(120deg, rgba(11, 18, 32, 0.58) 0%, rgba(11, 18, 32, 0.48) 100%);
+}
+
+.hero-shell {
+  align-items: center;
+  background: rgba(18, 31, 46, 0.9);
+  --bs-bg-opacity: 1;
+  border: 5px solid rgba(var(--bs-primary-rgb), var(--bs-bg-opacity));
+  border-radius: 0;
+  box-shadow: 0 18px 42px rgba(7, 12, 22, 0.38);
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  max-width: 1220px;
+  padding: 2rem;
+}
+
+.hero-copy {
+  color: #ffffff;
+  text-align: left;
+}
+
+.hero-copy .h1,
+.hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 1.02;
+  margin-bottom: 1.4rem;
+}
+
+.hero-copy h3 {
+  color: rgba(var(--bs-primary-rgb), 1);
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  line-height: 1.35;
+  margin-bottom: 2rem;
+}
+
+.hero-copy .btn-primary {
+  border-radius: 2rem;
+  font-weight: 700;
+}
+
+.hero-images {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 150px 220px;
+}
+
+.hero-image {
+  background-color: #1b2738;
+  background-image: linear-gradient(140deg, rgba(17, 24, 39, 0.08) 0%, rgba(17, 24, 39, 0.18) 100%), var(--page-bg-url);
+  background-repeat: no-repeat;
+  background-size: 130% auto;
+  border-radius: 1.1rem;
+}
+
+.hero-image-wide {
+  background-position: center 12%;
+  grid-column: 1 / span 2;
+}
+
+.hero-image-left {
+  background-position: left 72%;
+}
+
+.hero-image-right {
+  background-position: right 75%;
+}
+
+@media (max-width: 992px) {
+  .hero-shell {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-images {
+    grid-template-rows: 120px 160px;
+  }
+}
+
+@media (max-width: 576px) {
+  .masthead {
+    padding-top: 6.2rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-images {
+    display: none;
+  }
 }

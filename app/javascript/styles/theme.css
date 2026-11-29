@@ -1,0 +1,117 @@
+:root {
+  /* Brand */
+  --primary: #1D809F;
+  --primary-dark: #15627A;
+  --secondary: #f4b942;
+  --secondary-dark: #9A5F00;
+  --accent-green: #2ec27e;
+  --accent-pink: #ff6fae;
+  --link: #B5451B;
+  --link-hover: #8F3514;
+
+  /* Badge look from the logo (art_supplies_logonav.png), in the primary color.
+     The logo's own teal is #0d6672 if you ever want it back. */
+  --badge-bg: var(--primary);
+  --badge-line: #a9dbce;
+
+  /* Secondary buttons: burnt orange, the complement of the primary teal */
+  --alt: #B5451B;
+  --alt-line: #f4c7b3;
+  --alt-tint: #fdf1eb;
+
+  /* Type */
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  /* Tall, narrow lettering like the logo */
+  --font-heading: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+
+  /* Teal badge like the logo: thin light line inset from the edge, plus the
+     site's hard shadow. Use with background: var(--badge-bg) */
+  --badge-ring: inset 0 0 0 3px var(--badge-bg), inset 0 0 0 5px var(--badge-line);
+
+  /* Base */
+  --paper: #fff8ec;
+  --ink: #111;
+  --yellow: #f4b942;
+
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+/* Primary buttons: same badge as the navbar home button. Primary color,
+   thin light line inside, hard shadow; presses down on hover.
+   Buttons stay level: tilt is for decoration (stickers, photos, shapes)
+   so it's always clear what can be clicked. */
+.nb-button.primary {
+  background: var(--badge-bg);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--badge-ring), 4px 4px 0 var(--ink);
+  color: #fff;
+  display: inline-block;
+  font-weight: 800;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nb-button.primary:hover,
+.nb-button.primary:focus-visible {
+  box-shadow: var(--badge-ring), 1px 1px 0 var(--ink);
+  color: #fff;
+  transform: translate(3px, 3px);
+}
+
+/* Secondary buttons: white with a burnt-orange outline and text, the
+   opposite of the teal primary. Same press down on hover. */
+.event-button-secondary,
+.about-button-secondary {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.about-button-secondary:hover,
+.about-button-secondary:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--alt-line), 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+/* Add to calendar uses the blue version */
+.event-button-secondary:hover,
+.event-button-secondary:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--badge-line), 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+.text-important {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* Respect the "reduce motion" setting everywhere */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Page and section headings use the logo's condensed lettering */
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}

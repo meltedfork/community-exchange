@@ -1,0 +1,53 @@
+# "What To Donate" tiles on the homepage. Edit and reload: no restart needed.
+# color is a name the React side turns into a tile color:
+# pink | yellow | blue | green | orange | purple
+
+- id: sewing
+  title: Sewing & Fabric
+  color: pink
+  items:
+    - Fabric
+    - Notions (needles, thread, pins, buttons, zippers, bias tape, ribbon)
+
+- id: yarn
+  title: Yarn & Fiber
+  color: yellow
+  items:
+    - Yarn
+    - Needles (knitting, crochet, latch hook)
+
+- id: painting
+  title: Painting
+  color: blue
+  items:
+    - Canvases
+    - Paints (oil, acrylic, poster, fingerpainting)
+    - Paintbrushes
+
+- id: paper
+  title: Paper & Drawing
+  color: green
+  items:
+    - Paper
+    - Sketchbooks
+    - Journaling and scrapbook paper
+    - Pencils, charcoal, pastels
+    - Markers, crayons, coloring books
+
+- id: crafting
+  title: Crafting & Tools
+  color: orange
+  items:
+    - Cutting tools
+    - All types of glue
+    - Stickers
+    - Jewelry-making materials
+    - Craft kits
+
+- id: more
+  title: Books, Kids & More
+  color: purple
+  items:
+    - Instructional and pattern books
+    - Small toys
+    - School and office supplies

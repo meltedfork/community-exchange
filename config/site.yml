@@ -1,0 +1,9 @@
+# Site-wide contact details and links (footer, donate section, FAQs, emails).
+# Read in Ruby with Rails.configuration.x.site (e.g. .email); shared with every
+# Inertia page as props.site by SiteController. Restart the server after editing.
+shared:
+  name: The Community Exchange
+  email: info@communityexchange.art
+  facebook_url: https://www.facebook.com/communityartsupplyexchange
+  instagram_url: https://www.instagram.com/artsupplyexchange/
+  unsubscribe_url: "https://eocampaign1.com/unsubscribe/dummy?p=5a3c7280-e5c0-11f1-9148-2959b78bdf53&pt=campaign&t=1795884435&s=3daa6423e29876cf3eb668b3ab0fd6781cf1ffedb2858e1de19f4db1afc73df7"

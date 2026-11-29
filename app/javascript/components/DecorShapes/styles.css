@@ -1,0 +1,40 @@
+.decor-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Faded so they blend into the background and stay readable if text
+   ends up on top: lighter fill, soft outline, no hard shadow */
+.decor-shape {
+  position: absolute;
+  overflow: visible;
+  fill: var(--shape);
+  stroke: var(--ink);
+  stroke-opacity: 0.35;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+/* The squiggle is a line, so it takes the color as its stroke */
+.decor-shape path[fill='none'] {
+  stroke: var(--shape);
+  stroke-opacity: 1;
+}
+
+.decor-yellow { --shape: var(--secondary); }
+.decor-pink { --shape: var(--accent-pink); }
+.decor-green { --shape: var(--accent-green); }
+.decor-blue { --shape: #8cc8ea; }
+.decor-orange { --shape: #f59a52; }
+.decor-purple { --shape: #c4a6f5; }
+.decor-teal { --shape: var(--primary); }
+
+@media (max-width: 700px) {
+  .decor-hide-phone {
+    display: none;
+  }
+}
