@@ -71,11 +71,11 @@ Then rebuild with `npm run dev:restart`.
 
 ## Frontend Structure
 
-The new site uses Inertia + React (`app/javascript`). The old ERB pages still run at `/` until they are replaced.
+The site uses Inertia + React (`app/javascript`). `/` redirects to `/home`, and the old `/pages/landing`, `/pages/about` and `/pages/signup` URLs redirect to their new pages.
 
 ```text
 app/javascript/
-  entrypoints/   site.jsx (new site), application.jsx (old ERB pages)
+  entrypoints/   site.jsx (the only entrypoint)
   pages/         one folder per URL: Home/, About/ (index.jsx + styles.css)
   layouts/       the frame around pages: SiteLayout/ (navbar, main, footer), SiteFooter/
   sections/      full-width page bands with their own heading and data: EventsSection/, FaqSection/, ...
